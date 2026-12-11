@@ -1,42 +1,78 @@
 import Image from "next/image";
-import { asset, site } from "@/lib/content";
+import Link from "next/link";
+import { SubscribeForm } from "@/components/subscribe-form";
+import { asset, footer, site } from "@/lib/content";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-white py-12">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-start md:justify-between">
-        <div>
-          <Image
-            src={asset("/assets/safori-logo-dark.png")}
-            alt={site.name}
-            width={1512}
-            height={408}
-            className="h-6 w-auto"
-          />
-          <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-            {site.tagline}
-            <br />
-            {site.eyebrow}
-          </p>
+    <footer className="relative mt-[49px] bg-main-50 pt-24 pb-16 sm:pt-[139px] sm:pb-[100px]">
+      {/* 상단 가운데 도란이가 걸터앉은 반원 */}
+      <div
+        aria-hidden="true"
+        className="absolute top-[-49px] left-1/2 size-[140px] -translate-x-1/2 rounded-full bg-main-50"
+      />
+      <Image
+        src={asset("/assets/brand/dorani-mini.svg")}
+        alt=""
+        width={84}
+        height={84}
+        unoptimized
+        className="absolute top-[-21px] left-1/2 -translate-x-1/2"
+      />
+
+      <div className="relative mx-auto flex max-w-[1280px] flex-col gap-[30px] px-5 sm:px-8 xl:px-0">
+        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-[27px]">
+            <Image
+              src={asset("/assets/brand/logo.svg")}
+              alt={site.name}
+              width={186}
+              height={36}
+              unoptimized
+              className="h-9 w-auto self-start"
+            />
+            <p className="text-base leading-[1.4] font-bold text-black">
+              {footer.slogan}
+            </p>
+          </div>
+          <SubscribeForm />
         </div>
 
-        <div className="md:text-right">
-          <p className="text-sm font-bold text-brand-navy">문의</p>
-          <a
-            href={`mailto:${site.email}`}
-            className="mt-2 inline-flex items-center gap-2 text-sm text-brand-deep underline-offset-4 hover:underline"
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
-              <path
-                d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm2.2.5 6.8 5.1L18.8 7H5.2Z"
-                fill="currentColor"
-              />
-            </svg>
-            {site.email}
-          </a>
-          <p className="mt-6 text-sm text-ink-muted">
-            © {new Date().getFullYear()} 팀 Caring. All rights reserved.
-          </p>
+        <hr className="border-gray-40/60" />
+
+        <div className="flex flex-col gap-10 text-gray-70 md:flex-row md:items-end md:justify-between">
+          <div className="flex gap-16">
+            {footer.columns.map((column) => (
+              <div key={column.title} className="flex flex-col gap-[15px]">
+                <p className="text-[17px] leading-[1.5] font-bold">
+                  {column.title}
+                </p>
+                <ul className="flex flex-col gap-[11px] text-base leading-[1.4] font-semibold">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      {link.href ? (
+                        <Link href={link.href} className="hover:text-main-500">
+                          {link.label}
+                        </Link>
+                      ) : (
+                        <span>{link.label}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-[7px] text-[15px] leading-[1.5] font-semibold md:items-end">
+            <p>
+              {footer.contactLabel} :{" "}
+              <a href={`mailto:${site.email}`} className="hover:text-main-500">
+                {site.email}
+              </a>
+            </p>
+            <p>{footer.copyright}</p>
+          </div>
         </div>
       </div>
     </footer>

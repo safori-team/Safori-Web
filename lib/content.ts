@@ -23,13 +23,45 @@ export const site = {
   email: "caringtogetherofficial@gmail.com",
 };
 
+/** 상단 내비게이션 (피그마 2026-12 개편안) */
 export const nav = [
-  { href: "#problem", label: "문제" },
-  { href: "#service", label: "서비스" },
-  { href: "#features", label: "핵심 기능" },
-  { href: "#demo", label: "앱 시연" },
-  { href: "#team", label: "팀 소개" },
+  { href: "/about", label: "사포리 소개" },
+  { href: "/guide", label: "가이드" },
+  { href: "/team", label: "팀소개" },
 ];
+
+/** 헤더 우측·히어로의 시연 영상 버튼이 가는 곳 */
+export const demoCta = { href: "/demo", label: "시연 영상" };
+
+export const footer = {
+  slogan: "일상의 이야기에서 시작하는 시니어 마음 돌봄",
+  subscribe: {
+    placeholder: "이메일 주소",
+    button: "구독",
+    /** 구독은 서버 없이 메일 작성 창으로 대신합니다. */
+    mailSubject: "Safori 소식 구독 신청",
+  },
+  columns: [
+    {
+      title: "SAFORI",
+      links: [
+        { href: "/about", label: "사포리 소개" },
+        { href: "/guide", label: "서비스" },
+        { href: "/team", label: "팀 소개" },
+      ],
+    },
+    {
+      title: "ABOUT",
+      /** 링크 대상 문서가 아직 없어 텍스트로만 노출합니다. */
+      links: [
+        { href: null, label: "개인정보처리방침" },
+        { href: null, label: "이용약관" },
+      ],
+    },
+  ],
+  contactLabel: "협업 문의",
+  copyright: "© 2026 Caring. All rights reserved.",
+};
 
 export const problem = {
   eyebrow: "문제 인식 및 개발 배경",

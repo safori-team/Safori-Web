@@ -3,23 +3,18 @@ import { Features } from "@/components/features";
 import { Hero } from "@/components/hero";
 import { Problem } from "@/components/problem";
 import { Service } from "@/components/service";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { Team } from "@/components/team";
 
+// 2단계에서 피그마 메인 페이지로 교체합니다.
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-      <main className="flex-1">
-        <Hero />
-        <Problem />
-        <Service />
-        <Features />
-        <Demo />
-        <Team />
-      </main>
-      <SiteFooter />
+      <Hero />
+      <Problem />
+      <Service />
+      <Features />
+      <Demo />
+      <Team />
     </>
   );
 }
