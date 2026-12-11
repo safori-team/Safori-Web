@@ -1,25 +1,15 @@
-import { Demo } from "@/components/demo";
-import { Features } from "@/components/features";
-import { Hero } from "@/components/hero";
-import { Problem } from "@/components/problem";
-import { Service } from "@/components/service";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { Team } from "@/components/team";
+import { HomeEmotions } from "@/components/home/home-emotions";
+import { HomeFeatures } from "@/components/home/home-features";
+import { HomeHero } from "@/components/home/home-hero";
+import { HomeStart } from "@/components/home/home-start";
 
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-      <main className="flex-1">
-        <Hero />
-        <Problem />
-        <Service />
-        <Features />
-        <Demo />
-        <Team />
-      </main>
-      <SiteFooter />
+      <HomeHero />
+      <HomeStart />
+      <HomeFeatures />
+      <HomeEmotions />
     </>
   );
 }
