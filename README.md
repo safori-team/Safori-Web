@@ -1,13 +1,13 @@
 # Safori 소개 사이트
 
-팀 Caring의 시니어 정서 케어 서비스 **Safori**를 소개하는 한국어 원페이지 사이트입니다.
-발표자료(26p)의 문구·색상·이미지를 기반으로 구성했습니다.
+팀 Caring의 시니어 정서 케어 서비스 **Safori**를 소개하는 한국어 사이트입니다.
+2026-12 피그마 개편 시안(파일 `U98sqUeTV3ekaC4z3NTtXj`, 섹션 "261206")을 기준으로 구성했습니다.
 
 ## 기술 스택
 
 - Next.js 16 (App Router) · React 19 · TypeScript
 - Tailwind CSS v4
-- 폰트: Noto Sans KR (`next/font`로 셀프 호스팅)
+- 폰트: Pretendard Variable (`pretendard` 패키지, dynamic subset)
 
 ## 로컬 실행
 
@@ -19,21 +19,22 @@ npm run build    # 프로덕션 빌드
 
 ## 구성
 
-| 섹션 | 컴포넌트 | 내용 |
-| --- | --- | --- |
-| 히어로 | `components/hero.tsx` | 로고 · 태그라인 · 도란이 |
-| 문제 | `components/problem.tsx` | 정서적 고립과 기존 서면 조사의 한계 |
-| 서비스 | `components/service.tsx` | 말하기 → 대화하기 → 돌아보기 |
-| 핵심 기능 | `components/features.tsx` | 앱 화면 3종 |
-| 앱 시연 | `components/demo.tsx` | 실제 동작 영상 |
-| 팀 소개 | `components/team.tsx` | 팀 Caring 소개 (개인 실명·역할 미노출) |
+| 경로 | 컴포넌트 | 문구 | 내용 |
+| --- | --- | --- | --- |
+| 공통 | `components/site-header.tsx` · `site-footer.tsx` | `lib/content.ts` | 떠 있는 헤더(스크롤 시 상단 고정) · 구독 폼 푸터 |
+| `/` | `components/home/*` | `lib/home-content.ts` | 히어로 · 시작하기 · 기능 캐러셀 · 감정 6종 |
+| `/about` | `components/about/*` | `lib/about-content.ts` | 사포리 소개 · 기능 패널 3종 |
+| `/guide` | `components/guide/*` | `lib/guide-content.ts` | 사용 가이드 4개 주제 × 3단계 |
+| `/institution` | `components/institution/*` | `lib/institution-content.ts` | 기관용 소개 (담당자·관리자·보호자) — 푸터에서 연결 |
+| `/team` | `components/team/*` | `lib/team-content.ts` | 팀 카드 캐러셀 (실명·사진 미노출, 역할만) |
+| `/demo` | `components/demo.tsx` | `lib/content.ts` | 앱 시연 영상 |
 
 ### 문구 수정
 
-사이트에 노출되는 모든 텍스트는 **`lib/content.ts` 한 파일**에 모여 있습니다.
+화면에 나오는 글은 각 페이지의 `lib/*-content.ts`에 모여 있습니다.
 컴포넌트를 건드리지 않고 이 파일만 고치면 됩니다.
 
-문의 이메일은 `site.email`에 있으며 푸터에 노출됩니다.
+문의 이메일은 `lib/content.ts`의 `site.email`에 있으며 푸터에 노출됩니다.
 
 ### 공개 범위
 
@@ -46,15 +47,13 @@ npm run build    # 프로덕션 빌드
 
 ## 에셋
 
-`public/assets`의 이미지는 발표자료 PDF에서 추출해 배경을 투명 처리한 것입니다.
-원본 벡터(SVG/AI) 파일이 있다면 교체하는 편이 화질에 유리합니다.
+`public/assets` 아래 폴더는 페이지별로 나뉩니다 (`brand`, `main`, `about`, `guide`, `institution`).
+피그마 시안에서 내보낸 SVG와 2배 해상도 WebP입니다. 패널 이미지(`*-full.webp`)는 글자 자리를
+비워 두고 HTML 텍스트를 위에 얹으며, 좁은 화면에서는 그림 부분만 자른 `*-crop.webp`를 씁니다.
 
 | 파일 | 용도 |
 | --- | --- |
-| `safori-logo.png` | 어두운 배경용 로고 (흰 워드마크) |
-| `safori-logo-dark.png` | 밝은 배경용 로고 (네이비 워드마크) |
-| `dorani.png` | 마스코트 도란이 |
-| `screen-*.png` | 앱 화면 3종 |
+| `safori-logo.png` · `safori-logo-dark.png` · `dorani.png` | 이전 사이트 에셋 (README·외부 공유용으로 보관) |
 | `media/safori-demo.mp4` | 앱 시연 영상 (원본 HEVC .mov → H.264 변환) |
 
 ## 배포

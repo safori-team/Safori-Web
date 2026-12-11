@@ -15,7 +15,7 @@ function at(box: { left: number; top: number; width: number }): React.CSSPropert
 
 export function InstitutionPanels() {
   return (
-    <div className="flex flex-col gap-5 pb-10">
+    <div className="flex flex-col gap-5 pb-24">
       {institutionPanels.map((panel) => (
         <Reveal key={panel.badge}>
           <section className="relative mx-auto w-full max-w-[1920px] overflow-hidden rounded-[20px] bg-main-50">

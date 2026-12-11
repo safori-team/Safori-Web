@@ -5,7 +5,7 @@ import { asset, footer, site } from "@/lib/content";
 
 export function SiteFooter() {
   return (
-    <footer className="relative mt-[49px] bg-main-50 pt-24 pb-16 sm:pt-[139px] sm:pb-[100px]">
+    <footer className="relative bg-main-50 pt-24 pb-16 sm:pt-[139px] sm:pb-[100px]">
       {/* 상단 가운데 도란이가 걸터앉은 반원 */}
       <div
         aria-hidden="true"
