@@ -47,6 +47,7 @@ export const footer = {
       links: [
         { href: "/about", label: "사포리 소개" },
         { href: "/guide", label: "서비스" },
+        { href: "/institution", label: "기관용" },
         { href: "/team", label: "팀 소개" },
       ],
     },
