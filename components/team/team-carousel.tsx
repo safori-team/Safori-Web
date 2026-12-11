@@ -81,13 +81,12 @@ export function TeamCarousel() {
         })}
       </ul>
 
-      <div className="mt-6 flex justify-center gap-2" role="tablist" aria-label="팀 카드 선택">
+      <div className="mt-6 flex justify-center gap-2" role="group" aria-label="팀 카드 선택">
         {teamMembers.map((member, i) => (
           <button
             key={member.role}
             type="button"
-            role="tab"
-            aria-selected={i === active}
+            aria-pressed={i === active}
             aria-label={member.role}
             onClick={() => scrollToIndex(i, "smooth")}
             className={`h-3 rounded-full transition-all ${i === active ? "w-10 bg-main-500" : "w-3 bg-gray-20"}`}

@@ -40,7 +40,7 @@ export function SiteHeader() {
           }`}
         >
           <div className="flex items-center gap-[60px]">
-            <Link href="/" aria-label={`${site.name} 홈`} className="shrink-0">
+            <Link href="/" aria-label={`${site.name} 홈`} onClick={() => setOpen(false)} className="shrink-0">
               <Image
                 src={asset("/assets/brand/logo.svg")}
                 alt={site.name}

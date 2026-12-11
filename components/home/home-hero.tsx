@@ -49,7 +49,7 @@ export function HomeHero() {
       </div>
 
       <div className="relative mx-auto flex max-w-[1346px] flex-col items-center gap-10 px-5 pt-32 pb-16 sm:px-8 lg:block lg:px-0 lg:pt-0 lg:pb-0">
-        <div className="flex w-full flex-col gap-[46px] lg:absolute lg:top-[292px] lg:left-0 lg:w-[611px]">
+        <div className="flex w-full flex-col gap-[46px] lg:absolute lg:top-[292px] lg:left-8 min-[1410px]:left-0 lg:w-[611px]">
           <div className="flex flex-col gap-5 text-white">
             <h1 className="text-[40px] leading-[1.3] font-extrabold sm:text-[52px] lg:text-[67px]">
               {homeHero.title[0]}
@@ -85,7 +85,7 @@ export function HomeHero() {
           height={378}
           unoptimized
           priority
-          className="w-56 sm:w-64 lg:absolute lg:top-[299px] lg:left-[972px] lg:w-[321px]"
+          className="w-56 sm:w-64 lg:absolute lg:top-[299px] lg:right-[53px] lg:w-[321px]"
         />
       </div>
     </section>

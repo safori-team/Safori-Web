@@ -9,8 +9,16 @@ import {
 } from "@/lib/institution-content";
 import { NoticeCard } from "./notice-card";
 
+/** 오른쪽 여백(%) — 좁은 화면에서 고정 폭 카드가 패널 밖으로 넘지 않게 */
+const RIGHT_GUTTER_PERCENT = 2;
+
 function at(box: { left: number; top: number; width: number }): React.CSSProperties {
-  return { left: `${(box.left / PANEL_W) * 100}%`, top: `${(box.top / PANEL_H) * 100}%`, width: box.width };
+  const leftPercent = (box.left / PANEL_W) * 100;
+  return {
+    left: `${leftPercent}%`,
+    top: `${(box.top / PANEL_H) * 100}%`,
+    width: `min(${box.width}px, ${100 - leftPercent - RIGHT_GUTTER_PERCENT}%)`,
+  };
 }
 
 export function InstitutionPanels() {

@@ -19,8 +19,13 @@ export function GuideTabs() {
       }
       setActiveId(current);
     }
+    // 해시로 들어오거나 스크롤 위치가 복원된 경우를 위해 첫 프레임에서 한 번 반영
+    const frame = requestAnimationFrame(update);
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+    };
   }, []);
 
   return (
