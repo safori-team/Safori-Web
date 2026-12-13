@@ -1,103 +1,46 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ImagePanel, PanelText, placeAt } from "@/components/image-panel";
 import { Reveal } from "@/components/reveal";
-import { asset } from "@/lib/content";
-import {
-  INSTITUTION_PANEL_HEIGHT as PANEL_H,
-  INSTITUTION_PANEL_WIDTH as PANEL_W,
-  institutionPanels,
-  type InstitutionPanel,
-} from "@/lib/institution-content";
-import { NoticeCard } from "./notice-card";
+import { INSTITUTION_TEXT_BOX, institutionPanels, type InstitutionPanel } from "@/lib/institution-content";
 
-/** 오른쪽 여백(%) — 좁은 화면에서 고정 폭 카드가 패널 밖으로 넘지 않게 */
-const RIGHT_GUTTER_PERCENT = 2;
-
-function at(box: { left: number; top: number; width: number }): React.CSSProperties {
-  const leftPercent = (box.left / PANEL_W) * 100;
-  return {
-    left: `${leftPercent}%`,
-    top: `${(box.top / PANEL_H) * 100}%`,
-    width: `min(${box.width}px, ${100 - leftPercent - RIGHT_GUTTER_PERCENT}%)`,
-  };
+function GuideLink({ panel, className = "", style }: { panel: InstitutionPanel; className?: string; style?: React.CSSProperties }) {
+  return (
+    <Link
+      href={panel.guide.href}
+      style={style}
+      className={`inline-flex h-16 items-center justify-center rounded-full bg-white px-6 text-[16px] font-bold whitespace-nowrap text-gray-90 shadow-box transition-colors hover:bg-main-50 hover:text-main-500 ${className}`}
+    >
+      {panel.guide.label}
+    </Link>
+  );
 }
 
 export function InstitutionPanels() {
   return (
-    <div className="flex flex-col gap-5 pb-24">
+    <div className="flex flex-col gap-10 px-5 pb-24 sm:px-8 lg:gap-[85px] lg:pt-10 lg:pb-[160px]">
       {institutionPanels.map((panel) => (
-        <Reveal key={panel.badge}>
-          <section className="relative mx-auto w-full max-w-[1920px] overflow-hidden rounded-[20px] bg-main-50">
-            {/* 넓은 화면: 시안 비율 그대로, 글자 자리에 HTML 텍스트 */}
-            <div
-              className="relative hidden min-[1440px]:block"
-              style={{ aspectRatio: `${PANEL_W} / ${PANEL_H}` }}
-            >
-              <Image
-                src={asset(panel.full)}
-                alt={panel.alt}
-                width={PANEL_W}
-                height={PANEL_H}
-                unoptimized
-                className="absolute inset-0 size-full"
+        <Reveal key={panel.badge} className="mx-auto w-full max-w-[1600px]">
+          <ImagePanel
+            spec={panel}
+            label={panel.title.join(" ")}
+            textBox={panel.textWidth ? { ...INSTITUTION_TEXT_BOX, width: panel.textWidth } : INSTITUTION_TEXT_BOX}
+            className={panel.tone}
+            content={
+              <div className="flex flex-col items-start gap-6">
+                <PanelText badge={panel.badge} title={panel.title} body={panel.body} />
+                <GuideLink panel={panel} className="min-[1280px]:hidden" />
+              </div>
+            }
+            overlay={
+              <GuideLink
+                panel={panel}
+                className="absolute w-auto!"
+                style={{ ...placeAt(panel.guide.box, panel.full), width: undefined }}
               />
-              <PanelText panel={panel} className="absolute" style={at(panel.text)} />
-              {panel.notice ? (
-                <NoticeCard lines={panel.notice.lines} className="absolute" style={at(panel.notice.box)} />
-              ) : null}
-            </div>
-
-            {/* 좁은 화면: 글자 → 안내 → 그림 순서로 쌓기 */}
-            <div className="flex flex-col gap-8 px-5 pt-10 sm:px-10 min-[1440px]:hidden">
-              <PanelText panel={panel} />
-              {panel.notice ? <NoticeCard lines={panel.notice.lines} /> : null}
-              {panel.shots.map((shot) => (
-                <Image
-                  key={shot.src}
-                  src={asset(shot.src)}
-                  alt={panel.alt}
-                  width={shot.width / 2}
-                  height={shot.height / 2}
-                  unoptimized
-                  className="mx-auto h-auto w-full"
-                  style={{ maxWidth: shot.width / 2 }}
-                />
-              ))}
-            </div>
-          </section>
+            }
+          />
         </Reveal>
       ))}
-    </div>
-  );
-}
-
-function PanelText({
-  panel,
-  className = "",
-  style,
-}: {
-  panel: InstitutionPanel;
-  className?: string;
-  style?: React.CSSProperties;
-}) {
-  return (
-    <div className={`flex flex-col items-start gap-2.5 py-2.5 ${className}`} style={style}>
-      <span className="rounded-full bg-black px-2.5 py-1.5 text-base leading-[1.5] font-bold text-white">
-        {panel.badge}
-      </span>
-      <h2 className="text-[26px] leading-[1.5] font-bold break-keep text-gray-90 sm:text-[34px] lg:text-[40px]">
-        {panel.title[0]}
-        <br />
-        {panel.title[1]}
-      </h2>
-      <p className="text-[16px] leading-[1.5] break-keep text-gray-90 sm:text-[17px]">
-        {panel.body.map((line, i) => (
-          <span key={line}>
-            {i > 0 ? <br className="hidden min-[1440px]:inline" /> : null}
-            {i > 0 ? " " : null}
-            {line}
-          </span>
-        ))}
-      </p>
     </div>
   );
 }

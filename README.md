@@ -25,7 +25,8 @@ npm run build    # 프로덕션 빌드
 | `/` | `components/home/*` | `lib/home-content.ts` | 히어로 · 시작하기 · 기능 캐러셀 · 감정 6종 |
 | `/about` | `components/about/*` | `lib/about-content.ts` | 사포리 소개 · 기능 패널 3종 |
 | `/guide` | `components/guide/*` | `lib/guide-content.ts` | 사용 가이드 4개 주제 × 3단계 |
-| `/institution` | `components/institution/*` | `lib/institution-content.ts` | 기관용 소개 (담당자·관리자·보호자) — 푸터에서 연결 |
+| `/institution` | `components/institution/*` | `lib/institution-content.ts` | 기관용 서비스 (계정 3종 · 4단계 흐름 · 역할별 패널) |
+| `/institution/guide/{org,worker,guardian}` | `components/institution-guide/*` · `components/image-panel.tsx` | `lib/institution-guide-content.ts` | 기관·담당자·보호자 가이드 |
 | `/team` | `components/team/*` | `lib/team-content.ts` | 팀 카드 캐러셀 (실명·사진 미노출, 역할만) |
 | `/demo` | `components/demo.tsx` | `lib/content.ts` | 앱 시연 영상 |
 
@@ -47,7 +48,7 @@ npm run build    # 프로덕션 빌드
 
 ## 에셋
 
-`public/assets` 아래 폴더는 페이지별로 나뉩니다 (`brand`, `main`, `about`, `guide`, `institution`).
+`public/assets` 아래 폴더는 페이지별로 나뉩니다 (`brand`, `main`, `about`, `guide`, `institution`, `institution-guide`).
 피그마 시안에서 내보낸 SVG와 2배 해상도 WebP입니다. 패널 이미지(`*-full.webp`)는 글자 자리를
 비워 두고 HTML 텍스트를 위에 얹으며, 좁은 화면에서는 그림 부분만 자른 `*-crop.webp`를 씁니다.
 

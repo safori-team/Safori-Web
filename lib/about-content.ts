@@ -73,8 +73,3 @@ export const aboutPanels = [
   },
 ];
 
-export const aboutTeamTeaser = {
-  title: "팀 소개",
-  body: "기획·디자인·개발·AI가 한 팀으로 모여 사포리를 만들고 있어요.",
-  cta: { href: "/team", label: "팀 Caring 만나기" },
-};
