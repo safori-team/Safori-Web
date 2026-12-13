@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { asset, demoCta, nav, site } from "@/lib/content";
+import { asset, demoCta, isNavActive, nav, site } from "@/lib/content";
 
 /** 이만큼 내려가면 떠 있는 알약 헤더가 상단에 붙는 흰 바로 바뀝니다. */
 const STICK_THRESHOLD_PX = 8;
@@ -54,7 +54,7 @@ export function SiteHeader() {
 
             <nav className="hidden items-center gap-8 md:flex">
               {nav.map((item) => {
-                const active = pathname === item.href;
+                const active = isNavActive(pathname, item.match);
                 return (
                   <Link
                     key={item.href}

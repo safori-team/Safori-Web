@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { guideSections } from "@/lib/guide-content";
 
 /** 화면 위쪽 이 비율 지점을 지난 섹션을 현재 탭으로 본다. */
 const ACTIVE_LINE_RATIO = 0.35;
 
-export function GuideTabs() {
-  const [activeId, setActiveId] = useState(guideSections[0].id);
+export type GuideTabItem = { id: string; tab: string };
+
+/** 섹션 앵커로 이동하는 알약 탭. 스크롤 위치에 맞춰 현재 탭을 표시합니다. */
+export function GuideTabs({ items, label = "가이드 목차" }: { items: GuideTabItem[]; label?: string }) {
+  const [activeId, setActiveId] = useState(items[0].id);
 
   useEffect(() => {
     function update() {
       const line = window.innerHeight * ACTIVE_LINE_RATIO;
-      let current = guideSections[0].id;
-      for (const { id } of guideSections) {
+      let current = items[0].id;
+      for (const { id } of items) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) current = id;
       }
@@ -26,11 +28,11 @@ export function GuideTabs() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", update);
     };
-  }, []);
+  }, [items]);
 
   return (
-    <nav aria-label="가이드 목차" className="flex flex-wrap justify-center gap-2 sm:gap-3">
-      {guideSections.map(({ id, tab }) => {
+    <nav aria-label={label} className="flex flex-wrap justify-center gap-2 sm:gap-3">
+      {items.map(({ id, tab }) => {
         const isActive = id === activeId;
         return (
           <a

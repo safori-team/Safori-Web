@@ -7,6 +7,10 @@ export type TeamMember = {
   detail?: string;
   name?: string;
   photo?: string;
+  /** 가운데 카드 아래 소개 상자에 나오는 경력 요약 */
+  bullets?: string[];
+  /** 있으면 사진 오른쪽 아래에 링크드인 버튼이 생깁니다 */
+  linkedin?: string;
 };
 
 export const teamPage = {
@@ -17,7 +21,16 @@ export const teamPage = {
 export const teamMembers: TeamMember[] = [
   { role: "디자인" },
   { role: "프론트엔드" },
-  { role: "기획", detail: "PM/PO" },
+  {
+    role: "기획",
+    detail: "PM/PO",
+    bullets: [
+      "노인·장애인 돌봄 서비스 및 복지기관 협업 경험",
+      "웹·앱 개발 프로젝트 운영 및 개발 조직 관리 경험",
+      "Graph 알고리즘 및 데이터 구조 연구 경험",
+      "AI 기반 서비스 기획 및 프로젝트 운영 경험",
+    ],
+  },
   { role: "백엔드" },
   { role: "AI" },
 ];

@@ -23,12 +23,19 @@ export const site = {
   email: "caringtogetherofficial@gmail.com",
 };
 
-/** 상단 내비게이션 (피그마 2026-12 개편안) */
+/**
+ * 상단 내비게이션 (피그마 2026-12 2차 시안)
+ * match: 이 경로들 아래에 있으면 해당 메뉴를 현재 위치로 표시합니다.
+ */
 export const nav = [
-  { href: "/about", label: "사포리 소개" },
-  { href: "/guide", label: "가이드" },
-  { href: "/team", label: "팀소개" },
+  { href: "/about", label: "사포리 서비스", match: ["/about", "/guide"] },
+  { href: "/institution", label: "기관용 서비스", match: ["/institution"] },
+  { href: "/team", label: "팀소개", match: ["/team"] },
 ];
+
+export function isNavActive(pathname: string, match: string[]) {
+  return match.some((base) => pathname === base || pathname.startsWith(`${base}/`));
+}
 
 /** 헤더 우측·히어로의 시연 영상 버튼이 가는 곳 */
 export const demoCta = { href: "/demo", label: "시연 영상" };
@@ -47,7 +54,6 @@ export const footer = {
       links: [
         { href: "/about", label: "사포리 소개" },
         { href: "/guide", label: "서비스" },
-        { href: "/institution", label: "기관용" },
         { href: "/team", label: "팀 소개" },
       ],
     },
