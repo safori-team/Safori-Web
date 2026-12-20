@@ -87,3 +87,26 @@ export const homeEmotions = {
     { label: "슬픔", icon: "/assets/main/emo-sad.svg", inset: "18.25% 5.1% 18.67% 3.1%", text: "text-[21px] text-[#0c141d]" },
   ],
 };
+
+export const homeServices = [
+  {
+    href: "/about",
+    badge: "마음 일기 · 상담",
+    title: "사포리 서비스 소개",
+    style: "bg-[#f1f5ff] 2xl:px-[116px]",
+    icons: [
+      { src: "/assets/main/ic-service.svg", width: 142, height: 142, position: "inset-0 w-full" },
+    ],
+  },
+  {
+    href: "/institution",
+    badge: "안부 확인",
+    title: "기관용 서비스 소개",
+    style: "bg-[#f7f5ff] 2xl:px-[100px]",
+    // 피그마의 142px 원 안에서 인물과 톱니바퀴가 겹치는 위치
+    icons: [
+      { src: "/assets/main/ic-institution-person.svg", width: 61, height: 71, position: "top-[25.44%] left-[23.42%] w-[43.13%]" },
+      { src: "/assets/main/ic-institution-settings.svg", width: 40, height: 40, position: "top-[49.2%] left-[50.07%] w-[28.36%]" },
+    ],
+  },
+];

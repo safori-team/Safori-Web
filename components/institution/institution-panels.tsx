@@ -26,7 +26,7 @@ export function InstitutionPanels() {
             textBox={panel.textWidth ? { ...INSTITUTION_TEXT_BOX, width: panel.textWidth } : INSTITUTION_TEXT_BOX}
             className={panel.tone}
             content={
-              <div className="flex flex-col items-start gap-6">
+              <div className={`flex flex-col items-start gap-6 ${panel.textLimit ?? ""}`}>
                 <PanelText badge={panel.badge} title={panel.title} body={panel.body} />
                 <GuideLink panel={panel} className="min-[1280px]:hidden" />
               </div>

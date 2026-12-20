@@ -59,7 +59,7 @@ export function ImagePanel({
       aria-label={label}
       className={`relative mx-auto w-full overflow-hidden rounded-[20px] ${className}`}
     >
-      <div className="relative hidden min-[1280px]:block" style={{ aspectRatio: `${full.width} / ${full.height}` }}>
+      <div className="@container relative hidden min-[1280px]:block" style={{ aspectRatio: `${full.width} / ${full.height}` }}>
         <Image
           src={asset(full.src)}
           alt={alt}
@@ -101,7 +101,7 @@ export function PanelText({
   body?: string[];
 }) {
   return (
-    <div className="flex flex-col items-start gap-2.5">
+    <div className="flex flex-col items-start gap-2.5 min-[1280px]:max-[1440px]:gap-2">
       <span className="rounded-full bg-black px-2.5 py-1 text-[15px] leading-[1.5] font-bold text-white sm:text-base">
         {badge}
       </span>
@@ -117,7 +117,7 @@ export function PanelText({
         ))}
       </h2>
       {body?.length ? (
-        <div className="mt-1 flex flex-col gap-4 text-[16px] leading-[1.6] break-keep text-gray-90 sm:text-[17px]">
+        <div className="mt-1 flex flex-col gap-4 text-[16px] leading-[1.6] break-keep text-gray-90 sm:text-[17px] min-[1280px]:max-[1440px]:mt-0 min-[1280px]:max-[1440px]:text-base">
           {toParagraphs(body).map((lines) => (
             <p key={lines.join("")}>
               {lines.map((line, i) => (

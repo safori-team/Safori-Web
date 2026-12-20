@@ -55,6 +55,8 @@ export type InstitutionPanel = ImagePanelSpec & {
   /** 그림 위 말풍선 안내 (넓은 화면에서만) */
   guide: { label: string; href: string; box: Box };
   tone: string;
+  /** 넓은 화면에서 오른쪽 앱 이미지 앞까지만 본문을 배치합니다. */
+  textLimit?: string;
   /** 본문이 길어 기본 글자 상자(583px)보다 넓게 써야 할 때 */
   textWidth?: number;
 };
@@ -75,6 +77,7 @@ export const institutionPanels: InstitutionPanel[] = [
     ],
     guide: { label: "담당자 가이드 보기", href: "/institution/guide/worker", box: { left: 130, top: 665, width: 176 } },
     tone: "bg-main-50",
+    textLimit: "min-[1280px]:max-w-[32cqw]",
     full: { src: `${dir}/panel-worker-full.webp`, width: INSTITUTION_PANEL_WIDTH, height: 808 },
     crop: { src: `${dir}/panel-worker-crop.webp`, width: 1120, height: 748 },
     alt: "담당자 앱의 대상자 현황 화면과 안부 확인 기록 화면",
@@ -102,6 +105,7 @@ export const institutionPanels: InstitutionPanel[] = [
     ],
     guide: { label: "보호자 가이드 보기", href: "/institution/guide/guardian", box: { left: 130, top: 543, width: 176 } },
     tone: "bg-[#fbfffc]",
+    textLimit: "min-[1280px]:max-w-[37cqw]",
     full: { src: `${dir}/panel-guardian-full.webp`, width: INSTITUTION_PANEL_WIDTH, height: 657 },
     crop: { src: `${dir}/panel-guardian-crop.webp`, width: 860, height: 597 },
     alt: "보호자 앱에서 어르신의 현재 상태와 최근 안부 확인을 보는 화면",
