@@ -14,7 +14,21 @@ export type ImagePanelSpec = {
   /** 좁은 화면에서 글자 아래에 놓는 그림 영역 */
   crop: PanelShot;
   alt: string;
+  /** 기본 2배율 파일과 같은 경로에 @4x.webp도 제공하는 패널 */
+  has4x?: boolean;
 };
+
+function PanelSource({ shot }: { shot: PanelShot }) {
+  const src = asset(shot.src);
+  const large = src.replace(/\.webp$/, "@4x.webp");
+
+  return (
+    <source
+      sizes="auto, 100vw"
+      srcSet={`${src} ${shot.width * 2}w, ${large} ${shot.width * 4}w`}
+    />
+  );
+}
 
 /** 오른쪽 여백(%) — 좁아진 화면에서 고정 폭 글자 상자가 패널 밖으로 넘지 않게 */
 const RIGHT_GUTTER_PERCENT = 3;
@@ -52,7 +66,7 @@ export function ImagePanel({
   /** 글자가 두 벌(넓은/좁은 화면) 렌더되므로 제목 id 대신 이름을 직접 붙입니다. */
   label?: string;
 }) {
-  const { full, crop, alt } = spec;
+  const { full, crop, alt, has4x } = spec;
   return (
     <section
       id={id}
@@ -60,14 +74,17 @@ export function ImagePanel({
       className={`relative mx-auto w-full overflow-hidden rounded-[20px] ${className}`}
     >
       <div className="@container relative hidden min-[1280px]:block" style={{ aspectRatio: `${full.width} / ${full.height}` }}>
-        <Image
-          src={asset(full.src)}
-          alt={alt}
-          width={full.width}
-          height={full.height}
-          unoptimized
-          className="absolute inset-0 size-full"
-        />
+        <picture className="contents">
+          {has4x && <PanelSource shot={full} />}
+          <Image
+            src={asset(full.src)}
+            alt={alt}
+            width={full.width}
+            height={full.height}
+            unoptimized
+            className="absolute inset-0 size-full"
+          />
+        </picture>
         <div className="absolute" style={placeAt(textBox, full)}>
           {content}
         </div>
@@ -76,15 +93,18 @@ export function ImagePanel({
 
       <div className="flex flex-col gap-8 px-5 pt-10 sm:px-10 min-[1280px]:hidden">
         {content}
-        <Image
-          src={asset(crop.src)}
-          alt={alt}
-          width={crop.width}
-          height={crop.height}
-          unoptimized
-          className="mx-auto h-auto w-full"
-          style={{ maxWidth: crop.width }}
-        />
+        <picture className="contents">
+          {has4x && <PanelSource shot={crop} />}
+          <Image
+            src={asset(crop.src)}
+            alt={alt}
+            width={crop.width}
+            height={crop.height}
+            unoptimized
+            className="mx-auto h-auto w-full"
+            style={{ maxWidth: crop.width }}
+          />
+        </picture>
       </div>
     </section>
   );

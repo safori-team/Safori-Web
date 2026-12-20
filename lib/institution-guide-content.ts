@@ -30,6 +30,7 @@ const dir = "/assets/institution-guide";
 
 function shots(name: string, height: number, crop: [number, number]) {
   return {
+    has4x: name.startsWith("org-") || name.startsWith("worker-"),
     full: { src: `${dir}/${name}-full.webp`, width: ROLE_GUIDE_PANEL_WIDTH, height },
     crop: { src: `${dir}/${name}-crop.webp`, width: crop[0], height: crop[1] },
   };
