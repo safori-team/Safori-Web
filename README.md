@@ -21,7 +21,7 @@ npm run build    # 프로덕션 빌드
 
 | 경로 | 컴포넌트 | 문구 | 내용 |
 | --- | --- | --- | --- |
-| 공통 | `components/site-header.tsx` · `site-footer.tsx` | `lib/content.ts` | 떠 있는 헤더(스크롤 시 상단 고정) · 구독 폼 푸터 |
+| 공통 | `components/site-header.tsx` · `site-footer.tsx` | `lib/content.ts` | 떠 있는 헤더(스크롤 시 상단 고정) · 문의 및 서비스 링크 푸터 |
 | `/` | `components/home/*` | `lib/home-content.ts` | 히어로 · 시작하기 · 기능 캐러셀 · 감정 6종 |
 | `/about` | `components/about/*` | `lib/about-content.ts` | 사포리 소개 · 기능 패널 3종 |
 | `/guide` | `components/guide/*` | `lib/guide-content.ts` | 사용 가이드 4개 주제 × 3단계 |

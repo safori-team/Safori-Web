@@ -42,23 +42,10 @@ export const demoCta = { href: "/demo", label: "시연 영상" };
 
 export const footer = {
   slogan: "일상의 이야기에서 시작하는 시니어 마음 돌봄",
-  subscribe: {
-    placeholder: "이메일 주소",
-    button: "구독",
-    /** 구독은 서버 없이 메일 작성 창으로 대신합니다. */
-    mailSubject: "Safori 소식 구독 신청",
-  },
   columns: [
+    { title: "SAFORI", links: nav },
     {
-      title: "SAFORI",
-      links: [
-        { href: "/about", label: "사포리 소개" },
-        { href: "/guide", label: "서비스" },
-        { href: "/team", label: "팀 소개" },
-      ],
-    },
-    {
-      title: "ABOUT",
+      title: "SUPPORT",
       links: [
         { href: "/privacy", label: "개인정보처리방침" },
         { href: "/terms", label: "이용약관" },
