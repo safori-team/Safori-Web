@@ -51,13 +51,12 @@ export function SiteFooter() {
                 <ul className="flex flex-col gap-[11px] text-base leading-[1.4] font-semibold">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      {link.href ? (
-                        <Link href={link.href} className="hover:text-main-500">
-                          {link.label}
-                        </Link>
-                      ) : (
-                        <span>{link.label}</span>
-                      )}
+                      <Link
+                        href={link.href}
+                        className={link.href === "/privacy" ? "font-bold text-gray-90 underline underline-offset-4 hover:text-main-500" : "hover:text-main-500"}
+                      >
+                        {link.label}
+                      </Link>
                     </li>
                   ))}
                 </ul>

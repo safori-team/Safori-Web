@@ -59,10 +59,9 @@ export const footer = {
     },
     {
       title: "ABOUT",
-      /** 링크 대상 문서가 아직 없어 텍스트로만 노출합니다. */
       links: [
-        { href: null, label: "개인정보처리방침" },
-        { href: null, label: "이용약관" },
+        { href: "/privacy", label: "개인정보처리방침" },
+        { href: "/terms", label: "이용약관" },
       ],
     },
   ],
