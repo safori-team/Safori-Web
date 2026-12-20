@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TeamCarousel } from "@/components/team/team-carousel";
 import { teamPage } from "@/lib/team-content";
 
-export const metadata: Metadata = { title: "팀소개 — Safori" };
+export const metadata: Metadata = { title: "팀소개 Safori" };
 
 export default function Page() {
   return (

@@ -91,7 +91,7 @@ export const homeEmotions = {
 export const homeServices = [
   {
     href: "/about",
-    badge: "마음 일기 · 상담",
+    badge: "마음 일기와 상담",
     title: "사포리 서비스 소개",
     style: "bg-[#f1f5ff] 2xl:px-[116px]",
     icons: [

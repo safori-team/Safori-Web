@@ -12,7 +12,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/institution/guide/[role]">): Promise<Metadata> {
   const guide = getRoleGuide((await params).role);
-  return { title: guide ? `${guide.title} — Safori` : "Safori" };
+  return { title: guide ? `${guide.title} Safori` : "Safori" };
 }
 
 export default async function Page({ params }: PageProps<"/institution/guide/[role]">) {

@@ -6,10 +6,10 @@ import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.tagline}`,
+  title: `${site.name} ${site.tagline}`,
   description: site.description,
   openGraph: {
-    title: `${site.name} — ${site.tagline}`,
+    title: `${site.name} ${site.tagline}`,
     description: site.description,
     locale: "ko_KR",
     type: "website",

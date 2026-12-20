@@ -120,7 +120,7 @@ function MemberInfo({ member, hidden }: { member: TeamMember; hidden: boolean })
       {member.bullets?.length ? (
         <ul className="mt-4 flex flex-col gap-0.5 text-[14px] leading-[1.6] break-keep text-gray-70">
           {member.bullets.map((line) => (
-            <li key={line}>• {line}</li>
+            <li key={line}>{line}</li>
           ))}
         </ul>
       ) : (

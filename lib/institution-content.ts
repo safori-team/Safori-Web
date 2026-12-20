@@ -87,7 +87,7 @@ export const institutionPanels: InstitutionPanel[] = [
     badge: "기관",
     title: ["한곳에서 연결하고 관리해요"],
     body: [
-      "기관의 어르신을 등록하고 담당자를 배정해요. 담당자·보호자 계정과 연결 현황을 관리하며",
+      "기관의 어르신을 등록하고 담당자를 배정해요. 담당자와 보호자의 계정과 연결 현황을 관리하며",
       "어르신별 돌봄 관계를 한눈에 확인할 수 있어요.",
     ],
     guide: { label: "기관 가이드 보기", href: "/institution/guide/org", box: { left: 130, top: 665, width: 176 } },

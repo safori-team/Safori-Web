@@ -3,7 +3,7 @@ import { GuideSections } from "@/components/guide/guide-sections";
 import { GuideTabs } from "@/components/guide/guide-tabs";
 import { guidePage, guideSections } from "@/lib/guide-content";
 
-export const metadata: Metadata = { title: "사포리 가이드 — Safori" };
+export const metadata: Metadata = { title: "사포리 가이드 Safori" };
 
 export default function Page() {
   return (
