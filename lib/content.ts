@@ -71,9 +71,8 @@ export const footer = {
 };
 
 export const demo = {
-  eyebrow: "구현 결과 및 프로토타입",
-  title: "어르신은 이렇게 사용하십니다",
-  lead: "말하기부터 마무리까지, 실제 동작하는 앱 흐름을 영상으로 담았습니다.",
+  title: "사포리 시연 영상",
+  lead: "마음일기 녹음부터 담당자의 안부 확인과 보호자에게 돌봄 기록을 공유하는 과정까지 살펴보세요.",
   src: "/media/safori-demo.mp4",
   poster: "/media/safori-demo-poster.jpg",
 };

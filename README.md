@@ -55,7 +55,8 @@ npm run build    # 프로덕션 빌드
 | 파일 | 용도 |
 | --- | --- |
 | `safori-logo.png` · `safori-logo-dark.png` · `dorani.png` | 이전 사이트 에셋 (README·외부 공유용으로 보관) |
-| `media/safori-demo.mp4` | 앱 시연 영상 (원본 HEVC .mov → H.264 변환) |
+| `media/safori-demo.mp4` | 공개용 앱 시연 영상 (개인정보 가림 처리, 1280×720, H.264/AAC) |
+| `media/safori-demo-poster.jpg` | 시연 영상의 6초 지점에서 추출한 표지 |
 
 ## 배포
 
