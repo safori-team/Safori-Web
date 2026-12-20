@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Copyright } from "@/components/copyright";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { asset, footer, site } from "@/lib/content";
 
@@ -71,7 +72,7 @@ export function SiteFooter() {
                 {site.email}
               </a>
             </p>
-            <p>{footer.copyright}</p>
+            <Copyright initialText={footer.copyright()} />
           </div>
         </div>
       </div>

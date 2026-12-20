@@ -67,7 +67,10 @@ export const footer = {
     },
   ],
   contactLabel: "협업 문의",
-  copyright: "© 2026 Caring. All rights reserved.",
+  copyright: () => {
+    const year = new Date().toLocaleDateString("en-US", { year: "numeric", timeZone: "Asia/Seoul" });
+    return `© ${year} Caring. All rights reserved.`;
+  },
 };
 
 export const demo = {
