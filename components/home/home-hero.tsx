@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Dorani } from "@/components/dorani";
 import { asset } from "@/lib/content";
 import { homeHero } from "@/lib/home-content";
 
@@ -78,14 +79,9 @@ export function HomeHero() {
           </div>
         </div>
 
-        <Image
-          src={asset("/assets/main/dorani-glasses.svg")}
-          alt="안경을 쓰고 수첩을 든 도란이"
-          width={321}
-          height={378}
-          unoptimized
-          priority
-          className="w-56 sm:w-64 lg:absolute lg:top-[299px] lg:right-[53px] lg:w-[321px]"
+        <Dorani
+          pose="glasses"
+          className="dorani-float w-56 sm:w-64 lg:absolute lg:top-[299px] lg:right-[53px] lg:w-[321px]"
         />
       </div>
     </section>

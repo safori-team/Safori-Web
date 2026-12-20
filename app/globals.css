@@ -67,3 +67,15 @@ body {
     scroll-behavior: auto;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dorani-float {
+    animation: dorani-float 4.8s ease-in-out infinite;
+  }
+
+  @keyframes dorani-float {
+    50% {
+      transform: translateY(clamp(-6px, -1.6%, -2px));
+    }
+  }
+}

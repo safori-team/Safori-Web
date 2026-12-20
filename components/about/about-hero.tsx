@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Dorani } from "@/components/dorani";
 import { asset } from "@/lib/content";
 import { aboutHero } from "@/lib/about-content";
 
@@ -56,14 +57,9 @@ export function AboutHero() {
           </p>
         </div>
         <Bubble />
-        <Image
-          src={asset("/assets/main/dorani-glasses.svg")}
-          alt="안경을 쓰고 수첩을 든 도란이"
-          width={321}
-          height={378}
-          unoptimized
-          priority
-          className="mt-4 h-auto w-56 sm:w-72 lg:absolute lg:bottom-0 lg:left-[38.8%] lg:mt-0 lg:w-[25.5%] lg:translate-y-[18%]"
+        <Dorani
+          pose="glasses"
+          className="dorani-float mt-4 h-auto w-56 sm:w-72 lg:absolute lg:bottom-0 lg:left-[38.8%] lg:mt-0 lg:w-[25.5%] lg:translate-y-[18%]"
         />
       </div>
     </section>

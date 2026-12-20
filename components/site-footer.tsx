@@ -18,7 +18,7 @@ export function SiteFooter() {
         width={84}
         height={84}
         unoptimized
-        className="absolute top-[-21px] left-1/2 -translate-x-1/2"
+        className="dorani-float absolute top-[-21px] left-1/2 -translate-x-1/2"
       />
 
       <div className="relative mx-auto flex max-w-[1280px] flex-col gap-[30px] px-5 sm:px-8 xl:px-0">

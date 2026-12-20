@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Dorani } from "@/components/dorani";
 import { asset, site } from "@/lib/content";
 import { institutionHero } from "@/lib/institution-content";
 
@@ -19,13 +20,8 @@ export function InstitutionHero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-[1920px] -translate-x-1/2 xl:block"
       >
-        <Image
-          src={asset("/assets/institution/dorani-smile.svg")}
-          alt=""
-          width={369}
-          height={419}
-          unoptimized
-          priority
+        <Dorani
+          pose="smile"
           className="absolute top-[268px] left-[1100px] h-auto w-[520px]"
         />
         <Image
@@ -66,12 +62,8 @@ export function InstitutionHero() {
           </a>
         </div>
 
-        <Image
-          src={asset("/assets/institution/dorani-smile.svg")}
-          alt=""
-          width={369}
-          height={419}
-          unoptimized
+        <Dorani
+          pose="smile"
           className="mx-auto -mb-20 h-auto w-[240px] sm:w-[300px] xl:hidden"
         />
       </div>
