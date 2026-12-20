@@ -1,26 +1,21 @@
 .track {
   display: flex;
-  gap: 24px;
-  padding-inline: max(20px, (100% - 1280px) / 2);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-
-@media (min-width: 640px) {
-  .track {
-    padding-inline: max(32px, (100% - 1280px) / 2);
-  }
+  touch-action: pan-y pinch-zoom;
 }
 
 .card {
-  flex: 0 0 100%;
+  flex: 0 0 min(1280px, 100% - 40px);
+  margin-right: 24px;
   container-type: inline-size;
-  scroll-snap-align: center;
   overflow: hidden;
   border-radius: 20px;
   color: white;
+}
+
+@media (min-width: 640px) {
+  .card {
+    flex-basis: min(1280px, 100% - 64px);
+  }
 }
 
 .art {

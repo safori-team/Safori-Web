@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 import { SectionTitle } from "@/components/home/section-title";
+import { useLoopCarousel } from "@/components/use-loop-carousel";
 import { asset } from "@/lib/content";
 import { homeFeatures } from "@/lib/home-content";
 
@@ -12,30 +13,20 @@ import styles from "./home-features.module.css";
 const { slides } = homeFeatures;
 const CARD_MS = 6000;
 const REPORT_MS = 12000;
-const SWIPE_THRESHOLD = 0.15;
 const VISIBLE_RATIO = 0.35;
 
-// 마지막 카드에서도 같은 방향으로 한 칸만 이동한 뒤 원본으로 돌아옵니다.
-const cards = [...slides, slides[0]];
-
-function goTo(track: HTMLElement, index: number) {
-  const first = track.children[0] as HTMLElement;
-  const target = track.children[index] as HTMLElement;
-  track.scrollTo({ left: target.offsetLeft - first.offsetLeft, behavior: "auto" });
-}
-
 export function HomeFeatures() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; left: number; index: number } | null>(null);
-  const [active, setActive] = useState(0);
+  const { viewportRef, carousel, active, onKeyDown } = useLoopCarousel();
   const [canPlay, setCanPlay] = useState(false);
   const [paused, setPaused] = useState(false);
   const [holding, setHolding] = useState(false);
   const playing = canPlay && !paused && !holding;
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
+    if (!carousel) return;
+    const hold = () => setHolding(true);
+    const release = () => setHolding(false);
+    carousel.on("pointerDown", hold).on("pointerUp", release).on("reInit", release);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
     const update = () => setCanPlay(inView && !document.hidden && !motion.matches);
@@ -46,47 +37,23 @@ export function HomeFeatures() {
       },
       { threshold: VISIBLE_RATIO },
     );
-    observer.observe(track);
+    observer.observe(carousel.rootNode());
     document.addEventListener("visibilitychange", update);
     motion.addEventListener("change", update);
     return () => {
+      carousel.off("pointerDown", hold).off("pointerUp", release).off("reInit", release);
       observer.disconnect();
       document.removeEventListener("visibilitychange", update);
       motion.removeEventListener("change", update);
     };
-  }, []);
+  }, [carousel]);
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track || !playing) return;
+    if (!carousel || !playing) return;
     const delay = slides[active].character ? REPORT_MS : CARD_MS;
-    const timer = window.setTimeout(() => goTo(track, active + 1), delay);
+    const timer = window.setTimeout(() => carousel.scrollNext(), delay);
     return () => window.clearTimeout(timer);
-  }, [active, playing]);
-
-  function handleScroll() {
-    const track = trackRef.current;
-    if (!track) return;
-    const end = track.scrollWidth - track.clientWidth;
-    if (end <= 0) return;
-    const left = Math.max(0, Math.min(track.scrollLeft, end));
-    setActive(Math.round((left / end) * slides.length) % slides.length);
-    if (left >= end - 1 && !drag.current) {
-      track.scrollTo({ left: 0, behavior: "instant" });
-    }
-  }
-
-  function finishDrag(track: HTMLDivElement) {
-    setHolding(false);
-    const start = drag.current;
-    if (!start) return;
-    drag.current = null;
-    const distance = track.scrollLeft - start.left;
-    const step = Math.abs(distance) > track.clientWidth * SWIPE_THRESHOLD ? Math.sign(distance) : 0;
-    track.style.removeProperty("scroll-snap-type");
-    goTo(track, Math.max(0, Math.min(slides.length, start.index + step)));
-    handleScroll();
-  }
+  }, [active, carousel, playing]);
 
   return (
     <section className="py-16 lg:py-24" aria-roledescription="carousel" aria-label="사포리 기능 소개">
@@ -95,104 +62,81 @@ export function HomeFeatures() {
       </div>
 
       <div
-        ref={trackRef}
+        ref={viewportRef}
         tabIndex={0}
         aria-label="왼쪽과 오른쪽 방향키로 카드 이동"
-        onScroll={handleScroll}
-        onKeyDown={(event) => {
-          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-          event.preventDefault();
-          const direction = event.key === "ArrowRight" ? 1 : -1;
-          goTo(event.currentTarget, active + direction < 0 ? slides.length - 1 : active + direction);
-        }}
-        onPointerDown={(event) => {
-          if (event.button !== 0 || !event.isPrimary) return;
-          setHolding(true);
-          const track = event.currentTarget;
-          track.setPointerCapture(event.pointerId);
-          if (event.pointerType !== "mouse") return;
-          drag.current = { x: event.clientX, left: track.scrollLeft, index: active };
-          track.style.scrollSnapType = "none";
-        }}
-        onPointerMove={(event) => {
-          const start = drag.current;
-          if (!start || !event.isPrimary) return;
-          event.currentTarget.scrollTo({ left: start.left + start.x - event.clientX, behavior: "instant" });
-        }}
-        onLostPointerCapture={(event) => {
-          if (event.isPrimary) finishDrag(event.currentTarget);
-        }}
-        onDragStart={(event) => event.preventDefault()}
-        className={`${styles.track} relative mt-6 cursor-grab select-none motion-safe:scroll-smooth active:cursor-grabbing`}
+        onKeyDown={onKeyDown}
+        className="mx-auto mt-6 max-w-[2560px] cursor-grab overflow-hidden overscroll-x-contain select-none active:cursor-grabbing"
       >
-        {cards.map((slide, index) => (
-          <article
-            key={index}
-            aria-hidden={index === slides.length}
-            aria-label={`${(index % slides.length) + 1} / ${slides.length}`}
-            className={`${styles.card} ${slide.bg}`}
-          >
-            <div className={styles.layout}>
-              <div className={styles.art}>
-                {slide.character ? (
-                  <>
-                    <div
-                      className={styles.reports}
-                      data-playing={active === index && playing}
-                      style={{ "--report-duration": `${REPORT_MS}ms` } as CSSProperties}
-                    >
+        <div className={styles.track}>
+          {slides.map((slide, index) => (
+            <article
+              key={slide.image}
+              aria-label={`${index + 1} / ${slides.length}`}
+              className={`${styles.card} ${slide.bg}`}
+            >
+              <div className={styles.layout}>
+                <div className={styles.art}>
+                  {slide.character ? (
+                    <>
+                      <div
+                        className={styles.reports}
+                        data-playing={active === index && playing}
+                        style={{ "--report-duration": `${REPORT_MS}ms` } as CSSProperties}
+                      >
+                        <Image
+                          src={asset(slide.image)}
+                          alt={slide.alt}
+                          width={344}
+                          height={1507}
+                          unoptimized
+                          className="h-auto w-full"
+                        />
+                        <Image
+                          src={asset(slide.image)}
+                          alt=""
+                          width={344}
+                          height={1507}
+                          unoptimized
+                          className="absolute top-full h-auto w-full"
+                        />
+                      </div>
                       <Image
-                        src={asset(slide.image)}
-                        alt={slide.alt}
-                        width={344}
-                        height={1507}
-                        unoptimized
-                        className="h-auto w-full"
-                      />
-                      <Image
-                        src={asset(slide.image)}
+                        src={asset(slide.character)}
                         alt=""
-                        width={344}
-                        height={1507}
+                        width={378}
+                        height={300}
                         unoptimized
-                        className="absolute top-full h-auto w-full"
+                        className={styles.detective}
                       />
-                    </div>
+                    </>
+                  ) : (
                     <Image
-                      src={asset(slide.character)}
-                      alt=""
-                      width={378}
-                      height={300}
+                      src={asset(slide.image)}
+                      alt={slide.alt}
+                      width={770}
+                      height={576}
                       unoptimized
-                      className={styles.detective}
+                      className="h-auto w-full"
                     />
-                  </>
-                ) : (
-                  <Image
-                    src={asset(slide.image)}
-                    alt={slide.alt}
-                    width={770}
-                    height={576}
-                    unoptimized
-                    className="h-auto w-full"
-                  />
-                )}
+                  )}
+                </div>
+                <div className={styles.copy}>
+                  <p className={styles.number}>{index + 1}</p>
+                  <h3>
+                    {slide.title[0]}
+                    <br />
+                    {slide.title[1]}
+                  </h3>
+                  <p className="mt-2.5 text-[17px] leading-[1.5]">
+                    {slide.body[0]}
+                    <br className="hidden @min-[860px]:block" /> {slide.body[1]}
+                  </p>
+                </div>
               </div>
-              <div className={styles.copy}>
-                <p className={styles.number}>{(index % slides.length) + 1}</p>
-                <h3>
-                  {slide.title[0]}
-                  <br />
-                  {slide.title[1]}
-                </h3>
-                <p className="mt-2.5 text-[17px] leading-[1.5]">
-                  {slide.body[0]}
-                  <br className="hidden @min-[860px]:block" /> {slide.body[1]}
-                </p>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
 
       <div className="relative mx-auto mt-2 flex w-fit items-center">
@@ -200,7 +144,7 @@ export function HomeFeatures() {
           <button
             key={slide.image}
             type="button"
-            onClick={() => trackRef.current && goTo(trackRef.current, index)}
+            onClick={() => carousel?.scrollTo(index)}
             aria-label={`${index + 1}번째 카드 보기`}
             aria-current={active === index ? "true" : undefined}
             className="flex h-11 cursor-pointer items-center px-1"
