@@ -11,13 +11,13 @@
   }
   @keyframes sway {
     0%, 100% { transform: rotate(0deg); }
-    46% { transform: rotate(6deg); }
+    46% { transform: rotate(13deg); }
   }
   @keyframes wave {
     0%, 14%, 52%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(6deg); }
+    25% { transform: rotate(12deg); }
     33% { transform: rotate(2deg); }
-    41% { transform: rotate(5deg); }
+    41% { transform: rotate(10deg); }
   }
 }
 </style>

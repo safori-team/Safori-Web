@@ -75,7 +75,7 @@ body {
 
   @keyframes dorani-float {
     50% {
-      transform: translateY(clamp(-6px, -1.6%, -2px));
+      transform: translateY(clamp(-14px, -4%, -4px));
     }
   }
 }

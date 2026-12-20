@@ -22,7 +22,7 @@ export function InstitutionHero() {
       >
         <Dorani
           pose="smile"
-          className="absolute top-[268px] left-[1100px] h-auto w-[520px]"
+          className="dorani-float absolute top-[268px] left-[1100px] h-auto w-[520px]"
         />
         <Image
           src={asset("/assets/institution/cloud-right.svg")}
@@ -64,7 +64,7 @@ export function InstitutionHero() {
 
         <Dorani
           pose="smile"
-          className="mx-auto -mb-20 h-auto w-[240px] sm:w-[300px] xl:hidden"
+          className="dorani-float mx-auto -mb-20 h-auto w-[240px] sm:w-[300px] xl:hidden"
         />
       </div>
     </section>
