@@ -52,7 +52,7 @@ export type InstitutionPanel = ImagePanelSpec & {
   badge: string;
   title: string[];
   body: string[];
-  /** 그림 위 말풍선 안내 (넓은 화면에서만) */
+  /** 역할별 가이드 링크와 넓은 화면에서의 버튼 위치 */
   guide: { label: string; href: string; box: Box };
   tone: string;
   /** 넓은 화면에서 오른쪽 앱 이미지 앞까지만 본문을 배치합니다. */
@@ -75,7 +75,7 @@ export const institutionPanels: InstitutionPanel[] = [
       "안부 확인이 필요한 어르신을 파악해요.",
       "전화나 방문으로 안부를 확인하고, 필요한 도움을 이어갈 수 있어요.",
     ],
-    guide: { label: "담당자 가이드 보기", href: "/institution/guide/worker", box: { left: 130, top: 665, width: 176 } },
+    guide: { label: "담당자 가이드 보기", href: "/institution/guide/worker", box: { left: 120, top: 692, width: 210 } },
     tone: "bg-main-50",
     textLimit: "min-[1280px]:max-w-[32cqw]",
     has4x: true,
@@ -90,7 +90,7 @@ export const institutionPanels: InstitutionPanel[] = [
       "기관의 어르신을 등록하고 담당자를 배정해요. 담당자와 보호자의 계정과 연결 현황을 관리하며",
       "어르신별 돌봄 관계를 한눈에 확인할 수 있어요.",
     ],
-    guide: { label: "기관 가이드 보기", href: "/institution/guide/org", box: { left: 130, top: 665, width: 176 } },
+    guide: { label: "기관 가이드 보기", href: "/institution/guide/org", box: { left: 120, top: 692, width: 195 } },
     tone: "bg-[#faf9ff]",
     textWidth: 720,
     has4x: true,
@@ -105,7 +105,7 @@ export const institutionPanels: InstitutionPanel[] = [
       "연결된 어르신의 감정 변화를 살펴보며 요즘 어떤 마음으로 지내시는지",
       "돌아봐요. 변화가 눈에 띄는 날에는 연락해 따뜻한 안부를 건네보세요.",
     ],
-    guide: { label: "보호자 가이드 보기", href: "/institution/guide/guardian", box: { left: 130, top: 543, width: 176 } },
+    guide: { label: "보호자 가이드 보기", href: "/institution/guide/guardian", box: { left: 120, top: 543, width: 210 } },
     tone: "bg-[#fbfffc]",
     textLimit: "min-[1280px]:max-w-[37cqw]",
     has4x: true,
